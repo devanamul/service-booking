@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\UserRegistrationRequest;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
@@ -26,9 +28,20 @@ class UserController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function register(UserRegistrationRequest $request)
     {
-        //
+        if( User::query()->create($request->all())){
+            return response()->json([
+                'success' => true,
+                'message' => 'User created successfully',
+            ]);
+        }
+        else
+            return response()->json([
+                'success' => false,
+                'message' => 'Error creating user',
+            ]);
+
     }
 
     /**
