@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\Auth\UserController;
+use App\Http\Controllers\Api\Service\BookingController;
+use App\Http\Controllers\Api\Service\ServiceController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -14,4 +16,20 @@ Route::post('login', [UserController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [UserController::class, 'logout']);
 });
+
+// Customer and Admin accessible routes
+Route::middleware(['auth:sanctum', 'abilities:customer,admin'])->group(function () {
+    Route::get('/services', [ServiceController::class, 'index']);
+    Route::post('/bookings', [BookingController::class, 'store']);
+    Route::get('/bookings', [BookingController::class, 'index']);
+});
+
+// Admin-only routes
+Route::middleware(['auth:sanctum', 'ability:admin'])->group(function () {
+    Route::post('/services', [ServiceController::class, 'store']);
+    Route::put('/services/{id}', [ServiceController::class, 'update']);
+    Route::delete('/services/{id}', [ServiceController::class, 'destroy']);
+    Route::get('/admin/bookings', [BookingController::class, 'allBookings']);
+});
+
 
