@@ -14,7 +14,11 @@ class ServiceController extends Controller
      */
     public function index()
     {
-        //
+        $services = Service::where('status', 'active')->get();
+        return response()->json([
+            'success' => true,
+            'data' => $services
+        ]);
     }
 
     /**

@@ -18,7 +18,7 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 // Customer and Admin accessible routes
-Route::middleware(['auth:sanctum', 'abilities:customer,admin'])->group(function () {
+Route::middleware(['auth:sanctum', 'ability:customer,admin'])->group(function () {
     Route::get('/services', [ServiceController::class, 'index']);
     Route::post('/bookings', [BookingController::class, 'store']);
     Route::get('/bookings', [BookingController::class, 'index']);
