@@ -62,9 +62,19 @@ class ServiceController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Service $service)
+    public function update(ServiceRequest $request, Service $service)
     {
-        //
+        if ($service->update($request->validated())) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Service updated successfully.',
+                'data' => $service
+            ]);
+        }
+        else return response()->json([
+            'success' => false,
+            'message' => 'Service updated unsuccessfully.',
+        ]);
     }
 
     /**
@@ -72,6 +82,11 @@ class ServiceController extends Controller
      */
     public function destroy(Service $service)
     {
-        //
+        $service->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Service deleted successfully.'
+        ]);
     }
 }
