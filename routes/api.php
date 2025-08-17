@@ -6,9 +6,9 @@ use App\Http\Controllers\Api\Service\ServiceController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+//Route::get('/user', function (Request $request) {
+//    return $request->user();
+//})->middleware('auth:sanctum');
 
 Route::post('register', [UserController::class, 'register']);
 Route::post('login', [UserController::class, 'login']);
@@ -26,6 +26,7 @@ Route::middleware(['auth:sanctum', 'ability:customer,admin'])->group(function ()
 
 // Admin-only routes
 Route::middleware(['auth:sanctum', 'ability:admin'])->group(function () {
+    Route::get('/users', [UserController::class, 'index']);
     Route::post('/services', [ServiceController::class, 'store']);
     Route::put('/services/{service}', [ServiceController::class, 'update']);
     Route::delete('/services/{id}', [ServiceController::class, 'destroy']);
