@@ -27,6 +27,7 @@ Route::middleware(['auth:sanctum', 'ability:customer,admin'])->group(function ()
 // Admin-only routes
 Route::middleware(['auth:sanctum', 'ability:admin'])->group(function () {
     Route::get('/users', [UserController::class, 'index']);
+    Route::patch('/users/{user}/status', [UserController::class, 'changeStatus']);
     Route::post('/services', [ServiceController::class, 'store']);
     Route::put('/services/{service}', [ServiceController::class, 'update']);
     Route::delete('/services/{id}', [ServiceController::class, 'destroy']);
