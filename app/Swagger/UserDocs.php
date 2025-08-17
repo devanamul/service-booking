@@ -2,6 +2,19 @@
 namespace App\Swagger;
 
 /**
+ * @OA\Schema(
+ *     schema="User",
+ *     type="object",
+ *     description="User model",
+ *     @OA\Property(property="id", type="integer", example=1),
+ *     @OA\Property(property="name", type="string", example="John Doe"),
+ *     @OA\Property(property="email", type="string", format="email", example="john@example.com"),
+ *     @OA\Property(property="is_admin", type="boolean", example=false, description="Whether the user is admin or not"),
+ *     @OA\Property(property="created_at", type="string", format="date-time", example="2025-08-18T12:34:56.000000Z"),
+ *     @OA\Property(property="updated_at", type="string", format="date-time", example="2025-08-18T12:34:56.000000Z")
+ * )
+
+
  * @OA\Get(
  *     path="/api/users",
  *     summary="Get all users",
