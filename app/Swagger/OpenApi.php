@@ -4,9 +4,16 @@ namespace App\Swagger;
 
 /**
  * @OA\Info(
- *     title="Service Booking API",
  *     version="1.0.0",
- *     description="API documentation for the Service Booking System"
+ *     title="Service Booking API"
+ * )
+ *
+ * @OA\SecurityScheme(
+ *     securityScheme="sanctum",
+ *     type="http",
+ *     scheme="bearer",
+ *     bearerFormat="JWT",
+ *     description="Enter token received from login"
  * )
  */
 class OpenApi {}
