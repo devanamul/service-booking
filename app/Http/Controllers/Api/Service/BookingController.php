@@ -11,11 +11,35 @@ use Illuminate\Support\Facades\Auth;
 class BookingController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * @OA\Get(
+     *     path="/api/bookings",
+     *     summary="Get bookings for logged-in user",
+     *     tags={"Bookings"},
+     *     security={{"sanctum": {}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="List of bookings",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Bookings retrieved successfully"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="array",
+     *                 @OA\Items(ref="#/components/schemas/Booking")
+     *             )
+     *         )
+     *     )
+     * )
      */
     public function index()
     {
-        //
+        $bookings = Booking::where('user_id', Auth::id())->get();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Bookings retrieved successfully',
+            'data'    => $bookings,
+        ]);
     }
 
     /**
