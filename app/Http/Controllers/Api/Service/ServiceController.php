@@ -10,7 +10,15 @@ use Illuminate\Http\Request;
 class ServiceController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * @OA\Get(
+     *     path="/api/services",
+     *     summary="Get all services",
+     *     tags={"Services"},
+     *     @OA\Response(
+     *         response=200,
+     *         description="List of services"
+     *     )
+     * )
      */
     public function index()
     {
