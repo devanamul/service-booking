@@ -14,12 +14,19 @@ class ServiceController extends Controller
      *     path="/api/services",
      *     summary="Get all services",
      *     tags={"Services"},
+     *     security={{"sanctum": {}}},
      *     @OA\Response(
      *         response=200,
-     *         description="List of services"
+     *         description="List of services",
+     *         @OA\JsonContent(type="array", @OA\Items(ref="#/components/schemas/Service"))
+     *     ),
+     *     @OA\Response(
+     *         response=401,
+     *         description="Unauthorized"
      *     )
      * )
      */
+
     public function index()
     {
         $services = Service::where('status', 'active')->get();

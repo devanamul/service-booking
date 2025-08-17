@@ -84,9 +84,65 @@
                 "operationId": "2c0bf25446704cb7955c4ace27cec821",
                 "responses": {
                     "200": {
-                        "description": "List of services"
+                        "description": "List of services",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Service"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Service": {
+                "title": "Service",
+                "description": "Service model",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "AC Repair"
+                    },
+                    "description": {
+                        "type": "string",
+                        "example": "We provide AC maintenance and repair."
+                    },
+                    "price": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 1500.5
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2025-08-17T10:00:00Z"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2025-08-17T10:00:00Z"
+                    }
+                },
+                "type": "object"
             }
         }
     },
