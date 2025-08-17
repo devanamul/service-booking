@@ -71,7 +71,7 @@ class UserControllerTest extends TestCase
             'is_admin' => false,
         ]);
 
-        $response->assertStatus(422); // validation error
+        $response->assertStatus(422);
     }
 
     public function test_login_fails_with_wrong_password()
