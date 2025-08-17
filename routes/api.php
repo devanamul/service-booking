@@ -30,7 +30,7 @@ Route::middleware(['auth:sanctum', 'ability:admin'])->group(function () {
     Route::patch('/users/{user}/status', [UserController::class, 'changeStatus']);
     Route::post('/services', [ServiceController::class, 'store']);
     Route::put('/services/{service}', [ServiceController::class, 'update']);
-    Route::delete('/services/{id}', [ServiceController::class, 'destroy']);
+    Route::delete('/services/{service}', [ServiceController::class, 'destroy']);
     Route::get('/admin/bookings', [BookingController::class, 'allBookings']);
 });
 

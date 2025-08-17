@@ -97,14 +97,14 @@ namespace App\Swagger;
 
 
  * @OA\Put(
- *     path="/api/services/{id}",
+ *     path="/api/services/{service}",
  *     summary="Update an existing service",
  *     description="This endpoint allows you to update a service by its ID.",
  *     tags={"Services"},
  *     security={{"sanctum": {}}},
  *
  *     @OA\Parameter(
- *         name="id",
+ *         name="service",
  *         in="path",
  *         required=true,
  *         description="ID of the service to update",
@@ -162,14 +162,14 @@ namespace App\Swagger;
 
 
  * @OA\Delete(
- *     path="/api/services/{id}",
+ *     path="/api/services/{service}",
  *     summary="Delete a service",
  *     description="This endpoint deletes a service by its ID.",
  *     tags={"Services"},
  *     security={{"sanctum": {}}},
  *
  *     @OA\Parameter(
- *         name="id",
+ *         name="service",
  *         in="path",
  *         required=true,
  *         description="ID of the service to delete",

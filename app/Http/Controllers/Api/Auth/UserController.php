@@ -33,7 +33,7 @@ class UserController extends Controller
      */
     public function register(UserRegistrationRequest $request)
     {
-        if( User::query()->create($request->all())){
+        if(User::create($request->all())){
             return response()->json([
                 'success' => true,
                 'message' => 'User created successfully',

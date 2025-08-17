@@ -328,17 +328,17 @@
                 ]
             }
         },
-        "/api/services/{id}": {
+        "/api/services/{service}": {
             "put": {
                 "tags": [
                     "Services"
                 ],
                 "summary": "Update an existing service",
                 "description": "This endpoint allows you to update a service by its ID.",
-                "operationId": "6641ec6f54fa7ff8c16ead97e6a76694",
+                "operationId": "17d9f0e2f9966fdd3734e740be1faa74",
                 "parameters": [
                     {
-                        "name": "id",
+                        "name": "service",
                         "in": "path",
                         "description": "ID of the service to update",
                         "required": true,
@@ -482,10 +482,10 @@
                 ],
                 "summary": "Delete a service",
                 "description": "This endpoint deletes a service by its ID.",
-                "operationId": "163228caa07ca422d91404c864c1d608",
+                "operationId": "e4dc647ea975c8769d3b75d2df5f781c",
                 "parameters": [
                     {
-                        "name": "id",
+                        "name": "service",
                         "in": "path",
                         "description": "ID of the service to delete",
                         "required": true,
