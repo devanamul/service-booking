@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\ServiceRequest;
 use App\Models\Service;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class ServiceController extends Controller
 {
@@ -22,14 +21,6 @@ class ServiceController extends Controller
             'success' => true,
             'data' => $services
         ]);
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
     }
 
 
@@ -53,22 +44,6 @@ class ServiceController extends Controller
             'message' => 'Service created successfully.',
             'data' => $service
         ]);
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Service $service)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Service $service)
-    {
-        //
     }
 
     /**
@@ -98,8 +73,12 @@ class ServiceController extends Controller
      */
     public function destroy(Service $service)
     {
-        $service->delete();
-
+        if (!$service->delete()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Sorry, service not deleted.'
+            ]);
+        }
         return response()->json([
             'success' => true,
             'message' => 'Service deleted successfully.'
