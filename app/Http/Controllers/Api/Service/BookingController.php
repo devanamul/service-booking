@@ -101,6 +101,38 @@ class BookingController extends Controller
     }
 
     /**
+     * @OA\Get(
+     *     path="/api/admin/bookings",
+     *     summary="Get all bookings (Admin only)",
+     *     tags={"Bookings"},
+     *     security={{"sanctum": {}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="List of all bookings",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="All bookings retrieved successfully"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="array",
+     *                 @OA\Items(ref="#/components/schemas/Booking")
+     *             )
+     *         )
+     *     )
+     * )
+     */
+    public function allBookings()
+    {
+        $bookings = Booking::with(['user', 'service'])->get();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'All bookings retrieved successfully',
+            'data'    => $bookings,
+        ]);
+    }
+
+    /**
      * Display the specified resource.
      */
     public function show(Booking $booking)
