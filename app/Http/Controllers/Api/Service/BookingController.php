@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Api\Service;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\BookingRequest;
 use App\Models\Booking;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class BookingController extends Controller
 {
@@ -27,9 +29,51 @@ class BookingController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    /**
+     * @OA\Post(
+     *     path="/api/bookings",
+     *     summary="Create a new booking",
+     *     tags={"Bookings"},
+     *     security={{"sanctum": {}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"service_id","booking_date"},
+     *             @OA\Property(property="service_id", type="integer", example=5),
+     *             @OA\Property(property="booking_date", type="string", format="date", example="2025-08-20"),
+     *             @OA\Property(property="status", type="string", example="pending")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Booking created",
+     *         @OA\JsonContent(ref="#/components/schemas/Booking")
+     *     ),
+     *     @OA\Response(response=400, description="Validation error"),
+     *     @OA\Response(response=401, description="Unauthorized")
+     * )
+     */
+    public function store(BookingRequest $request)
     {
-        //
+        $booking = Booking::create([
+            'user_id'      => Auth::id(),
+            'service_id'   => $request->service_id,
+            'booking_date' => $request->booking_date,
+            'status'       => $request->status ?? 'pending',
+        ]);
+
+        if(!$booking){
+            return response()->json([
+                'success' => false,
+                'message' => 'Sorry, something went wrong'
+            ]);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Booking created successfully',
+            'data'    => $booking,
+        ], 201);
     }
 
     /**

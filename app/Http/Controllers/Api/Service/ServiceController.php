@@ -51,6 +51,13 @@ class ServiceController extends Controller
     {
         $service = Service::create($request->validated());
 
+        if (!$service) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Sorry, service not created.'
+            ]);
+        }
+
         return response()->json([
             'success' => true,
             'message' => 'Service created successfully.',
