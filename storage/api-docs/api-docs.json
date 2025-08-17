@@ -5,14 +5,14 @@
         "version": "1.0.0"
     },
     "paths": {
-        "/api/auth/register": {
+        "/api/register": {
             "post": {
                 "tags": [
                     "Auth"
                 ],
                 "summary": "Register a new user",
                 "description": "Creates a new user account",
-                "operationId": "5180c327ffb9be82e7bcab2229b7fd6f",
+                "operationId": "34388558da28e918295b322f20a30ea4",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -22,7 +22,8 @@
                                     "name",
                                     "email",
                                     "password",
-                                    "password_confirmation"
+                                    "password_confirmation",
+                                    "is_admin"
                                 ],
                                 "properties": {
                                     "name": {
@@ -40,6 +41,11 @@
                                     "password_confirmation": {
                                         "type": "string",
                                         "example": "password123"
+                                    },
+                                    "is_admin": {
+                                        "description": "Set to true for admin, false for customer",
+                                        "type": "boolean",
+                                        "example": true
                                     }
                                 },
                                 "type": "object"

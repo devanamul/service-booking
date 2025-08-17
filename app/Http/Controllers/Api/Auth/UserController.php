@@ -30,18 +30,19 @@ class UserController extends Controller
 
     /**
      * @OA\Post(
-     *     path="/api/auth/register",
+     *     path="/api/register",
      *     tags={"Auth"},
      *     summary="Register a new user",
      *     description="Creates a new user account",
      *     @OA\RequestBody(
      *         required=true,
      *         @OA\JsonContent(
-     *             required={"name","email","password","password_confirmation"},
+     *             required={"name","email","password","password_confirmation", "is_admin"},
      *             @OA\Property(property="name", type="string", example="John Doe"),
      *             @OA\Property(property="email", type="string", example="john@example.com"),
      *             @OA\Property(property="password", type="string", example="password123"),
-     *             @OA\Property(property="password_confirmation", type="string", example="password123")
+     *             @OA\Property(property="password_confirmation", type="string", example="password123"),
+     *             @OA\Property(property="is_admin", type="boolean", example=true, description="Set to true for admin, false for customer")
      *         )
      *     ),
      *     @OA\Response(
@@ -81,7 +82,7 @@ class UserController extends Controller
      *         @OA\JsonContent(
      *             required={"email","password"},
      *             @OA\Property(property="email", type="string", format="email", example="user@example.com"),
-     *             @OA\Property(property="password", type="string", format="password", example="secret123")
+     *             @OA\Property(property="password", type="string", format="password", example="secret123"),
      *         )
      *     ),
      *     @OA\Response(
